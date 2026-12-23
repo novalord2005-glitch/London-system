@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discover London</title>
+<style>
+:root{--bg:linear-gradient(135deg,#e8eff5,#cfdce8);--card:linear-gradient(#fff,#f3f7fa);--ink:#24384f;--blue:#426589;--shade:#2b456933;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:linear-gradient(135deg,#0f1b2b,#172638);--card:linear-gradient(#1f3049,#1a2a40);--ink:#e8eff6;--blue:#8fb8de;--shade:#0006;color-scheme:dark}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif;min-height:100vh}
+main{max-width:1100px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:18px}
+.card,article,.grid a,.food div{background:var(--card);border-radius:22px;box-shadow:0 12px 24px var(--shade);padding:18px;scroll-margin-top:16px}
+h1,h2,h3{margin:0 0 6px;font-weight:500;line-height:1.2}
+p{margin:6px 0}
+a{color:var(--blue);text-decoration:none}
+.dark{background:linear-gradient(140deg,#2c4a6e,#7694b3);color:#fff}
+.dark a{color:#fff}
+.hero{grid-column:span 3;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:18px 0 0}
+.hero nav{display:flex;gap:20px;padding:0 22px}
+h1{font-size:clamp(3rem,12vw,9rem);font-weight:800;text-align:center;margin:0}
+.sky{width:100%;fill:#1c3250;margin-top:-4%}
+.big{font-size:2.6rem;font-weight:200}
+.rings{display:flex;justify-content:space-around;gap:6px;text-align:center}
+.rings b{display:grid;place-items:center;width:58px;height:58px;border:2px solid var(--blue);border-radius:50%;font-weight:300;font-size:1.1rem}
+.wide{grid-column:span 2}
+.full{grid-column:1/-1}
+.grid,.food{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.grid a{text-align:center;color:var(--ink)}
+.grid a:hover,.grid a:focus,article:target{outline:3px solid var(--blue)}
+.grid svg{width:100%;height:90px;fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}
+article{grid-column:span 2}
+@media(max-width:800px){main{grid-template-columns:repeat(2,1fr)}.hero,.wide,article{grid-column:1/-1}.grid,.food{grid-template-columns:repeat(2,1fr)}}
+
+:root{--a:#426589;--base:#eef2f6}
+@media (prefers-color-scheme:dark){:root{--base:#0f1724}}
+body{--blue:color-mix(in srgb,var(--a) 75%,var(--ink));background:var(--pat,none),linear-gradient(135deg,color-mix(in srgb,var(--a) 30%,var(--base)),var(--base));background-attachment:fixed;transition:background-color .4s}
+.dark{background:linear-gradient(140deg,color-mix(in srgb,var(--a) 55%,#101c30),var(--a))}
+body[data-t=bigben]{--a:#8a6a1f;--pat:repeating-radial-gradient(circle at 90% 10%,transparent 0 38px,#8a6a1f22 39px 41px)}
+body[data-t=bridge]{--a:#17708a;--pat:repeating-linear-gradient(170deg,transparent 0 26px,#17708a1f 27px 34px)}
+body[data-t=palace]{--a:#9b2c45;--pat:repeating-linear-gradient(45deg,transparent 0 34px,#c9a2271f 35px 37px),repeating-linear-gradient(-45deg,transparent 0 34px,#c9a2271f 35px 37px)}
+body[data-t=tower]{--a:#4f6b4a;--pat:repeating-linear-gradient(0deg,transparent 0 30px,#4f6b4a26 31px 33px),repeating-linear-gradient(90deg,transparent 0 62px,#4f6b4a1a 63px 65px)}
+body[data-t=stpauls]{--a:#5a4a8a;--pat:radial-gradient(#5a4a8a33 2px,transparent 3px) 0 0/28px 28px}
+.grid button{font:inherit;color:var(--ink);border:0;cursor:pointer;border-radius:22px;padding:16px 8px;background:var(--card);box-shadow:0 12px 24px var(--shade)}
+.grid button[aria-pressed=true]{outline:2px solid var(--a)}
+.medal{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(145deg,#1b2a44,#34496b);box-shadow:0 0 0 2px #c9a227,0 0 0 5px #c9a22733}
+.grid .medal svg{width:58px;height:58px;stroke:#f0d78c;stroke-width:1.6;stroke-linecap:round}
+.viewer{display:grid;grid-template-columns:3fr 2fr;gap:20px;align-items:center}
+.viewer article{box-shadow:none;background:none;padding:0;outline:0}
+canvas{width:100%;height:340px;cursor:grab;touch-action:pan-y}
+.turn{display:flex;justify-content:center;gap:12px}
+.turn button{font:inherit;border:1px solid var(--a);background:none;color:var(--ink);border-radius:99px;padding:6px 18px;cursor:pointer}
+@media(max-width:800px){.viewer{grid-template-columns:1fr}}
+.viewer .grid{grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.viewer .grid button{padding:8px 2px;font-size:clamp(.65rem,2.4vw,.85rem);border-radius:14px}
+.viewer .medal{width:clamp(40px,11vw,60px);height:clamp(40px,11vw,60px);margin-bottom:4px}
+.viewer .medal svg{width:70%;height:70%}
+.viewer>div{min-width:0}
+canvas{height:min(300px,42vh)}
+
+main{max-width:1600px}
+.viewer article{font-size:1.1rem;animation:in .6s}
+.viewer article h3{font-size:clamp(1.8rem,3vw,2.6rem)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;font-size:.8rem;text-align:center}
+.facts div{border:1px solid color-mix(in srgb,var(--a) 50%,transparent);background:color-mix(in srgb,var(--a) 12%,transparent);border-radius:16px;padding:12px 6px}
+.facts b{display:block;font-size:1.6rem;font-weight:300}
+.stage{background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--a) 28%,transparent),transparent 65%);border-radius:20px}
+.grid button{transition:transform .2s}
+.grid button:hover{transform:translateY(-4px)}
+.fx{position:fixed;bottom:-20px;width:8px;height:8px;border-radius:50%;background:var(--a);opacity:0;pointer-events:none;animation:up linear infinite}
+@keyframes up{10%,80%{opacity:.35}to{transform:translateY(-105vh)}}
+@keyframes in{from{opacity:0;transform:translateX(20px)}}
+@media(prefers-reduced-motion:reduce){.fx{display:none}.viewer article{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="card dark hero" id="top">
+<nav><a href="#places">Landmarks</a><a href="#food">Food</a><a href="#about">About</a></nav>
+<h1>LONDON</h1>
+<svg class="sky" viewBox="0 0 1000 260" aria-hidden="true"><path d="M0 260V200h60v-30h50v45h40V60l30-55 30 55v155h50v-50h40v30h50V90l20-30 20 30v80h90V90l20-30 20 30v125h50v-70h20a70 75 0 0 1 140 0h20v50h40v-60h60v40h40v-20h60v75z"/><circle cx="180" cy="90" r="18" fill="#fff"/></svg>
+</header>
+<div class="card"><h3>London time</h3><div class="big" id="clock">--:--</div></div>
+<div class="card dark"><h3>River</h3><div class="big">Thames</div></div>
+<div class="card wide"><h3>Year finished or opened</h3><div class="rings"><div><b>1710</b>St Paul’s</div><div><b>1859</b>Big Ben</div><div><b>1894</b>Tower Bridge</div></div></div>
+<div class="card dark wide"><h2>Famous buildings</h2><p>Tap a building below to read its history.</p></div>
+<div class="card full viewer"><div class="stage"><canvas id="c" aria-label="3D model, drag to turn"></canvas><div class="turn"><button id="l">⟲ Left</button><button id="r">Right ⟳</button></div><div class="grid" id="places"><button data-t="bigben"><span class="medal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 56V22h14v34M23 22h18M25 22v-6h14v6M25 16l7-12 7 12M32 25a5 5 0 1 0 .1 0M32 28v2h2M29 40v10M35 40v10M18 56h28"/></svg></span>Big Ben</button><button data-t="bridge"><span class="medal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 52V20l5-9 5 9v32M40 52V20l5-9 5 9v32M24 26h16M24 30h16M4 42h56M4 42c6-2 9-10 10-18M60 42c-6-2-9-10-10-18M8 52h48"/></svg></span>Tower Bridge</button><button data-t="palace"><span class="medal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 52V30h52v22M4 52h56M22 30l10-9 10 9M32 21v-10h9v5h-9M12 35v12M18 35v12M26 35v12M32 35v12M38 35v12M46 35v12M52 35v12"/></svg></span>Buckingham Palace</button><button data-t="tower"><span class="medal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 52V24h28v28M8 52V20h10v32M46 52V20h10v32M7 20l6-10 6 10M45 20l6-10 6 10M27 52V42a5 5 0 0 1 10 0v10M26 30v5M38 30v5"/></svg></span>Tower of London</button><button data-t="stpauls"><span class="medal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54V40h48v14M18 40V30h28v10M18 30c0-20 28-20 28 0M29 15v-5h6v5M32 10V3M29 6h6M23 33v5M32 33v5M41 33v5"/></svg></span>St Paul’s</button></div>
+</div><div><article id="bigben"><h3>Big Ben</h3><p>A fire destroyed much of the old Palace of Westminster in 1834. The clock tower was part of the rebuilding and was finished in 1859. “Big Ben” is really the nickname of the great bell inside. The tower was renamed Elizabeth Tower in 2012.</p><div class="facts"><div><b>96 m</b>tower height</div><div><b>4</b>clock faces</div><div><b>13.7 t</b>great bell</div></div></article><article id="bridge"><h3>Tower Bridge</h3><p>London needed another river crossing that still let tall ships pass. Construction began in 1886, and the bridge opened in 1894. Its two road sections lift up to let boats through.</p><div class="facts"><div><b>65 m</b>tower height</div><div><b>1894</b>opened</div><div><b>2</b>lifting road sections</div></div></article><article id="palace"><h3>Buckingham Palace</h3><p>It began in 1703 as a house for the Duke of Buckingham. King George III bought it in 1761. Queen Victoria was the first monarch to live there as the official royal palace, in 1837.</p><div class="facts"><div><b>775</b>rooms</div><div><b>1837</b>royal home since</div><div><b>19</b>state rooms</div></div></article><article id="tower"><h3>Tower of London</h3><p>William the Conqueror started this fortress after 1066 to control the city. Over the centuries it has been a royal home, a prison and a treasury. Today it keeps the Crown Jewels.</p><div class="facts"><div><b>27 m</b>White Tower height</div><div><b>1070s</b>building began</div><div><b>6+</b>ravens kept there</div></div></article><article id="stpauls"><h3>St Paul’s Cathedral</h3><p>The Great Fire of London in 1666 ruined the old cathedral. Sir Christopher Wren designed the new one, with its famous dome. It was completed in 1710.</p><div class="facts"><div><b>111 m</b>height</div><div><b>1710</b>completed</div><div><b>528</b>steps to the top gallery</div></div></article></div></div>
+<h2 class="full" id="food">London food</h2>
+<div class="food"><div><h3>Fish and chips</h3><p>Battered fried fish with thick-cut potatoes, often with salt and vinegar.</p></div><div><h3>Full English breakfast</h3><p>Eggs, bacon, sausages, beans, tomato and toast.</p></div><div><h3>Sunday roast</h3><p>Roast meat with potatoes, vegetables, gravy and Yorkshire pudding.</p></div><div><h3>Pie and mash</h3><p>A traditional East London meal, served with a green parsley sauce called liquor.</p></div><div><h3>Afternoon tea</h3><p>Tea with small sandwiches, scones, cream, jam and cakes.</p></div></div>
+<footer class="card dark full" id="about"><h2>About</h2><p>This website was made by Nova, from Myint Mo Private High School.</p><a href="#top">Back to top</a></footer>
+</main>
+<script>
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'})}
+tick();setInterval(tick,1000);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+let g,scene,cam,ren,cv=document.getElementById('c');
+const stone=0xd9c7a0,white=0xe9e4d8,roof=0x34495e,gold=0xd4af37,blue=0x4a90b8,dark=0x222a35;
+function mesh(geo,c,x,y,z){const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);g.add(m);return m}
+const box=(w,h,d,x,y,z,c)=>mesh(new THREE.BoxGeometry(w,h,d),c,x,y,z);
+const cyl=(t,b,h,x,y,z,c,n=24)=>mesh(new THREE.CylinderGeometry(t,b,h,n),c,x,y,z);
+const spire=(r,h,x,y,z,c)=>cyl(0,r,h,x,y,z,c,4).rotation.y=Math.PI/4;
+const models={
+bigben(){box(2,.6,2,0,.3,0,stone);box(1.2,4,1.2,0,2.6,0,stone);box(1.5,1.3,1.5,0,5.2,0,stone);
+for(let i=0;i<4;i++){const a=i*Math.PI/2,f=cyl(.48,.48,.06,Math.sin(a)*.77,5.2,Math.cos(a)*.77,white);f.rotation.set(Math.PI/2,0,-a)}
+spire(1.1,1.6,0,6.65,0,roof);cyl(.03,.03,.7,0,7.7,0,gold);
+for(const x of[-.3,0,.3])for(const z of[.62,-.62])box(.12,3,.05,x,2.6,z,dark)},
+bridge(){box(9,.1,4,0,0,0,blue);box(8,.25,1,0,1.2,0,roof);
+for(const x of[-1.8,1.8]){box(1.2,.6,1.6,x,.3,0,white);box(.9,3.4,1.2,x,2.3,0,stone);spire(.75,1.1,x,4.55,0,roof);
+for(const i of[-.4,.4])for(const j of[-.55,.55]){cyl(.12,.12,3.8,x+i,2.5,j,stone,8);cyl(0,.16,.5,x+i,4.65,j,roof,8)}}
+for(const z of[-.35,.35]){box(2.8,.18,.15,0,3.5,z,blue);for(const d of[-1,1]){const c=box(2.5,.1,.1,d*3.05,2.2,z,blue);c.rotation.z=-d*.65}}},
+palace(){box(7,.2,3.4,0,.1,0,0x7a8b6a);box(6,1.8,1.4,0,1.1,0,stone);box(2,2.2,1.7,0,1.3,0,white);box(6.2,.2,1.6,0,2.05,0,white);
+const p=cyl(0,1.2,.6,0,2.7,0,white,4);p.rotation.y=Math.PI/4;p.scale.z=.6;
+for(let x=-2.7;x<=2.7;x+=.45)for(const y of[.7,1.5])box(.18,.42,.05,x,y,Math.abs(x)<1?.87:.72,dark);
+cyl(.03,.03,1,0,3.4,0,dark);box(.6,.35,.04,.32,3.7,0,0xc8102e)},
+tower(){box(6,.2,5,0,.1,0,0x7a8b6a);box(2.8,2.6,2.4,0,1.5,0,white);
+for(const x of[-1.4,1.4])for(const z of[-1.2,1.2]){cyl(.38,.38,3.5,x,1.95,z,white);cyl(0,.45,.8,x,4.1,z,roof)}
+for(const x of[-.8,0,.8])for(const y of[1.3,2.2])box(.2,.45,.05,x,y,1.22,dark);box(.5,.8,.05,0,.6,1.22,0x6b4226);
+for(const z of[-2.3,2.3])box(5.6,.7,.2,0,.55,z,stone);for(const x of[-2.8,2.8])box(.2,.7,4.6,x,.55,0,stone)},
+stpauls(){box(5.5,1.6,2.4,0,.8,0,stone);box(2.4,.5,2.6,0,1.85,0,white);cyl(1.2,1.2,1,0,2.6,0,white);
+for(let i=0;i<16;i++){const a=i*Math.PI/8;cyl(.06,.06,1,Math.sin(a)*1.32,2.6,Math.cos(a)*1.32,stone,8)}
+mesh(new THREE.SphereGeometry(1.25,32,16,0,Math.PI*2,0,Math.PI/2),roof,0,3.1,0);cyl(.25,.3,.6,0,4.55,0,white);cyl(0,.25,.4,0,5.05,0,gold);box(.06,.5,.06,0,5.4,0,gold);box(.28,.06,.06,0,5.45,0,gold);
+for(const x of[-2.3,2.3]){box(.7,2.6,.7,x,1.3,.9,stone);spire(.55,1,x,3.1,.9,roof)}}
+};
+function draw(){if(!ren)return;const w=cv.clientWidth,h=cv.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();ren.render(scene,cam)}
+try{
+ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(devicePixelRatio);
+scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,7,17);cam.lookAt(0,3,0);
+scene.add(new THREE.HemisphereLight(0xffffff,0x556677,.85));const sun=new THREE.DirectionalLight(0xffffff,.5);sun.position.set(4,8,6);scene.add(sun);
+}catch(e){ren=null;cv.insertAdjacentHTML('beforebegin','<p>The 3D model could not load. Check your internet connection.</p>');cv.hidden=true}
+function turn(d){if(g){g.rotation.y+=d;draw()}}
+function show(id){
+document.body.dataset.t=id;
+document.querySelectorAll('[data-t]:is(button)').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===id));
+document.querySelectorAll('article').forEach(a=>a.hidden=a.id!==id);
+if(!ren)return;
+if(g)scene.remove(g);g=new THREE.Group();models[id]();g.rotation.y=.5;scene.add(g);draw()}
+document.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{show(b.dataset.t)});
+document.getElementById('l').onclick=()=>turn(-.4);
+document.getElementById('r').onclick=()=>turn(.4);
+let px=null;cv.onpointerdown=e=>{px=e.clientX;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(px!==null){turn((e.clientX-px)*.01);px=e.clientX}};
+cv.onpointerup=cv.onpointercancel=()=>px=null;
+addEventListener('resize',draw);show('bigben');
+for(let i=0;i<24;i++){const p=document.createElement('i');p.className='fx';p.style.left=Math.random()*100+'%';p.style.animationDuration=9+Math.random()*12+'s';p.style.animationDelay=-Math.random()*20+'s';document.body.appendChild(p)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)(function spin(){if(g&&px===null)turn(.003);requestAnimationFrame(spin)})();
+})();
+</script>
+</body>
+</html>
